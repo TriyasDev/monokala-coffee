@@ -14,3 +14,14 @@ export function formatDate(isoDate: string): string {
         timeZone: "Asia/Jakarta",
     }).format(new Date(isoDate));
 }
+
+export function formatTime(isoDate: string): string {
+  return new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Asia/Jakarta",
+  })
+    .format(new Date(isoDate))
+    .replace(":", ".");
+}
